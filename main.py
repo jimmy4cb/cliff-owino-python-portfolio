@@ -1,5 +1,6 @@
 
 import tkinter as tk
+from tkinter import messagebox
 
 root = tk.Tk()
 root.title("Cliff Owino | Portfolio")
@@ -144,6 +145,77 @@ def show_section(section):
             cursor="hand2",
             command=lambda: show_section("Projects")
         ).pack(anchor="w", pady=25)
+    
+    elif section == "Skills":
+        tk.Label(
+            card,
+            text="MY TECHNICAL TOOLKIT",
+            font=("Segoe UI", 13, "bold"),
+            fg=CYAN,
+            bg=PANEL
+        ).pack(anchor="w", pady=(5, 15))
+
+        tk.Label(
+            card,
+            text="Skills & Learning.",
+            font=("Segoe UI", 28, "bold"),
+            fg=WHITE,
+            bg=PANEL
+        ).pack(anchor="w", pady=(0, 20))
+
+        skills = [
+            ("Python", "Learning programming and application development."),
+            ("Web Development", "Exploring how websites and web applications work."),
+            ("Databases", "Learning data storage and database management."),
+            ("Git & GitHub", "Exploring version control and collaboration."),
+            ("Computer Science", "Building foundations in computing and problem solving."),
+            ("AI & Data Annotation", "Exploring AI-related tasks and data annotation.")
+        ]
+
+        skills_grid = tk.Frame(card, bg=PANEL)
+        skills_grid.pack(fill="both", expand=True)
+
+        for index, (name, description) in enumerate(skills):
+            skill_card = tk.Frame(
+                skills_grid,
+                bg="#173451",
+                padx=18,
+                pady=15,
+                highlightbackground="#24516D",
+                highlightthickness=1
+            )
+
+            skill_card.grid(
+                row=index // 3,
+                column=index % 3,
+                padx=8,
+                pady=8,
+                sticky="nsew"
+            )
+
+            tk.Label(
+                skill_card,
+                text=name,
+                font=("Segoe UI", 13, "bold"),
+                fg=CYAN,
+                bg="#173451"
+            ).pack(anchor="w", pady=(0, 8))
+
+            tk.Label(
+                skill_card,
+                text=description,
+                font=("Segoe UI", 10),
+                fg=WHITE,
+                bg="#173451",
+                wraplength=190,
+                justify="left"
+            ).pack(anchor="w")
+
+        for column in range(3):
+            skills_grid.columnconfigure(column, weight=1)
+
+        for row in range(2):
+            skills_grid.rowconfigure(row, weight=1)
 
     
     elif section == "Projects":
@@ -295,6 +367,127 @@ def show_section(section):
                 wraplength=700,
                 justify="left"
             ).pack(anchor="w", pady=(8, 0))
+
+    elif section == "Contact":
+        tk.Label(
+            card,
+            text="LET'S CONNECT",
+            font=("Segoe UI", 13, "bold"),
+            fg=CYAN,
+            bg=PANEL
+        ).pack(anchor="w", pady=(5, 10))
+
+        tk.Label(
+            card,
+            text="Send Me a Message.",
+            font=("Segoe UI", 27, "bold"),
+            fg=WHITE,
+            bg=PANEL
+        ).pack(anchor="w", pady=(0, 20))
+
+        form = tk.Frame(card, bg=PANEL)
+        form.pack(fill="x")
+
+        tk.Label(
+            form, text="Your Name",
+            fg=WHITE, bg=PANEL,
+            font=("Segoe UI", 11, "bold")
+        ).pack(anchor="w")
+
+        name_entry = tk.Entry(
+            form, font=("Segoe UI", 12),
+            bg="#173451", fg=WHITE,
+            insertbackground=WHITE,
+            relief="flat"
+        )
+        name_entry.pack(fill="x", ipady=9, pady=(5, 12))
+
+        tk.Label(
+            form, text="Your Email",
+            fg=WHITE, bg=PANEL,
+            font=("Segoe UI", 11, "bold")
+        ).pack(anchor="w")
+
+        email_entry = tk.Entry(
+            form, font=("Segoe UI", 12),
+            bg="#173451", fg=WHITE,
+            insertbackground=WHITE,
+            relief="flat"
+        )
+        email_entry.pack(fill="x", ipady=9, pady=(5, 12))
+
+        tk.Label(
+            form, text="Your Message",
+            fg=WHITE, bg=PANEL,
+            font=("Segoe UI", 11, "bold")
+        ).pack(anchor="w")
+
+        message_entry = tk.Text(
+            form, height=5,
+            font=("Segoe UI", 12),
+            bg="#173451", fg=WHITE,
+            insertbackground=WHITE,
+            relief="flat"
+        )
+        message_entry.pack(fill="x", pady=(5, 15))
+
+        def submit_message():
+            name = name_entry.get().strip()
+            email = email_entry.get().strip()
+            message = message_entry.get("1.0", "end").strip()
+
+            if not name or not email or not message:
+                messagebox.showwarning(
+                    "Missing information",
+                    "Please complete all fields."
+                )
+                return
+
+            if "@" not in email or "." not in email:
+                messagebox.showwarning(
+                    "Invalid email",
+                    "Please enter a valid email address."
+                )
+                return
+
+            try:
+                with open("contact_messages.txt", "a", encoding="utf-8") as file:
+                    file.write(
+                        f"Name: {name}\n"
+                        f"Email: {email}\n"
+                        f"Message: {message}\n"
+                        f"{'-' * 40}\n"
+                    )
+
+                messagebox.showinfo(
+                    "Success",
+                    "Your message has been saved successfully."
+                )
+
+                name_entry.delete(0, tk.END)
+                email_entry.delete(0, tk.END)
+                message_entry.delete("1.0", tk.END)
+
+            except OSError as error:
+                messagebox.showerror(
+                    "Error",
+                    f"Could not save your message: {error}"
+                )
+
+        tk.Button(
+            form,
+            text="SEND MESSAGE",
+            font=("Segoe UI", 11, "bold"),
+            fg=NAVY,
+            bg=CYAN,
+            activebackground=WHITE,
+            relief="flat",
+            bd=0,
+            padx=25,
+            pady=12,
+            cursor="hand2",
+            command=submit_message
+        ).pack(anchor="w", pady=10)
 
 
     else:
