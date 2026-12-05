@@ -1,0 +1,263 @@
+
+import tkinter as tk
+
+root = tk.Tk()
+root.title("Cliff Owino | Portfolio")
+root.geometry("1100x700")
+root.minsize(800, 550)
+root.configure(bg="#071426")
+
+NAVY = "#071426"
+PANEL = "#10243D"
+CYAN = "#00D9FF"
+WHITE = "#FFFFFF"
+MUTED = "#A9B8C9"
+
+
+header = tk.Frame(root, bg=NAVY, padx=30, pady=20)
+header.pack(fill="x")
+
+logo = tk.Label(
+    header, text="CLIFF OWINO",
+    font=("Segoe UI", 20, "bold"),
+    fg=CYAN, bg=NAVY
+)
+logo.pack(side="left")
+
+
+content = tk.Frame(root, bg=NAVY)
+content.pack(expand=True, fill="both", padx=60, pady=40)
+
+sections = {
+    "Home": (
+        "HELLO, I'M CLIFF OWINO",
+        "Exploring Technology.\nLearning, Building & Growing.",
+        "Computer Science Student | Aspiring Developer"
+    ),
+    "About": (
+        "ABOUT ME",
+        "Curious About Technology.",
+        "I enjoy understanding technology, solving problems\nand developing practical solutions."
+    ),
+    "Education": (
+        "MY EDUCATION",
+        "Learning and Growing.",
+        "Bachelor of Science in Computer Science\nKibabii University\n\nAgoro Sare High School"
+    ),
+    "Projects": (
+        "MY PROJECTS",
+        "Ideas Into Solutions.",
+        "MaeLowo Foods\nSchool Billing System\nLakeside Adventures\n\nMore projects coming soon."
+    ),
+    "Skills": (
+        "MY SKILLS",
+        "Technologies I'm Exploring.",
+        "Python Programming\nWeb Development\nDatabase Management\nGit and GitHub\nComputer Science Fundamentals\nData Annotation and AI"
+    ),
+    "Contact": (
+        "GET IN TOUCH",
+        "Let's Connect.",
+        "Email: owinocliff328@gmail.com\nPhone: 0116518229\nGitHub: github.com/jimmy4cb"
+    )
+}
+
+def show_section(section):
+    for widget in content.winfo_children():
+        widget.destroy()
+
+    small_title, heading_text, description_text = sections[section]
+
+    card = tk.Frame(
+        content,
+        bg=PANEL,
+        padx=40,
+        pady=35,
+        highlightbackground="#16445F",
+        highlightthickness=1
+    )
+    card.pack(fill="both", expand=True)
+
+    if section == "Home":
+        home_layout = tk.Frame(card, bg=PANEL)
+        home_layout.pack(fill="both", expand=True)
+
+        left = tk.Frame(home_layout, bg=PANEL)
+        left.pack(side="left", padx=(0, 35))
+
+        try:
+            photo = tk.PhotoImage(file="images/cliff-owino-bw.png")
+            image_label = tk.Label(left, image=photo, bg=PANEL)
+            image_label.image = photo
+            image_label.pack()
+        except Exception as error:
+            print("Could not load profile image:", error)
+
+        right = tk.Frame(home_layout, bg=PANEL)
+        right.pack(side="left", fill="both", expand=True)
+
+        tk.Label(
+            right,
+            text=small_title,
+            font=("Segoe UI", 13, "bold"),
+            fg=CYAN,
+            bg=PANEL
+        ).pack(anchor="w", pady=(15, 10))
+
+        tk.Label(
+            right,
+            text=heading_text,
+            font=("Segoe UI", 27, "bold"),
+            fg=WHITE,
+            bg=PANEL,
+            justify="left",
+            wraplength=500
+        ).pack(anchor="w", pady=10)
+
+        tk.Label(
+            right,
+            text=description_text,
+            font=("Segoe UI", 14),
+            fg=MUTED,
+            bg=PANEL,
+            justify="left",
+            wraplength=500
+        ).pack(anchor="w", pady=10)
+
+        tk.Button(
+            right,
+            text="EXPLORE MY PROJECTS",
+            font=("Segoe UI", 11, "bold"),
+            fg=NAVY,
+            bg=CYAN,
+            activebackground=WHITE,
+            relief="flat",
+            bd=0,
+            padx=22,
+            pady=12,
+            cursor="hand2",
+            command=lambda: show_section("Projects")
+        ).pack(anchor="w", pady=25)
+
+    
+    elif section == "Projects":
+        tk.Label(
+            card,
+            text="SELECTED PROJECTS & CONCEPTS",
+            font=("Segoe UI", 13, "bold"),
+            fg=CYAN,
+            bg=PANEL
+        ).pack(anchor="w", pady=(5, 15))
+
+        tk.Label(
+            card,
+            text="Things I'm Building.",
+            font=("Segoe UI", 28, "bold"),
+            fg=WHITE,
+            bg=PANEL
+        ).pack(anchor="w", pady=(0, 20))
+
+        projects = [
+            ("MaeLowo Foods", "Food ecommerce platform supporting local food products."),
+            ("School Billing System", "A software project exploring school fee management."),
+            ("Lakeside Adventures", "A tourism and travel platform concept."),
+            ("Kisumu Traffic Escape Routes", "A GIS concept exploring alternative traffic routes."),
+            ("Kisumu Second-Hand Market", "A marketplace concept for second-hand products."),
+            ("Capture 1 Motion", "A photography brand and creative project.")
+        ]
+
+        projects_grid = tk.Frame(card, bg=PANEL)
+        projects_grid.pack(fill="both", expand=True)
+
+        for index, (name, description) in enumerate(projects):
+            project_card = tk.Frame(
+                projects_grid,
+                bg="#173451",
+                padx=18,
+                pady=15,
+                highlightbackground="#24516D",
+                highlightthickness=1
+            )
+
+            project_card.grid(
+                row=index // 3,
+                column=index % 3,
+                padx=8,
+                pady=8,
+                sticky="nsew"
+            )
+
+            tk.Label(
+                project_card,
+                text=name,
+                font=("Segoe UI", 12, "bold"),
+                fg=CYAN,
+                bg="#173451",
+                wraplength=190
+            ).pack(anchor="w", pady=(0, 10))
+
+            tk.Label(
+                project_card,
+                text=description,
+                font=("Segoe UI", 10),
+                fg=WHITE,
+                bg="#173451",
+                wraplength=190,
+                justify="left"
+            ).pack(anchor="w")
+
+        for column in range(3):
+            projects_grid.columnconfigure(column, weight=1)
+
+        for row in range(2):
+            projects_grid.rowconfigure(row, weight=1)
+
+    else:
+        tk.Label(
+            card,
+            text=small_title,
+            font=("Segoe UI", 13, "bold"),
+            fg=CYAN,
+            bg=PANEL
+        ).pack(anchor="w", pady=(10, 15))
+
+        tk.Label(
+            card,
+            text=heading_text,
+            font=("Segoe UI", 30, "bold"),
+            fg=WHITE,
+            bg=PANEL,
+            justify="left",
+            wraplength=750
+        ).pack(anchor="w", pady=10)
+
+        tk.Label(
+            card,
+            text=description_text,
+            font=("Segoe UI", 14),
+            fg=MUTED,
+            bg=PANEL,
+            justify="left",
+            wraplength=750
+        ).pack(anchor="w", pady=15)
+
+navigation = tk.Frame(header, bg=NAVY)
+navigation.pack(side="right")
+
+for section in sections:
+    tk.Button(
+        navigation,
+        text=section,
+        font=("Segoe UI", 10, "bold"),
+        fg=WHITE,
+        bg=NAVY,
+        activebackground=PANEL,
+        activeforeground=CYAN,
+        relief="flat",
+        bd=0,
+        cursor="hand2",
+        command=lambda name=section: show_section(name)
+    ).pack(side="left", padx=8)
+
+show_section("Home")
+
+root.mainloop()
