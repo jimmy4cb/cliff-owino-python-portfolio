@@ -1,4 +1,5 @@
 
+import webbrowser
 import tkinter as tk
 from tkinter import messagebox
 
@@ -486,7 +487,8 @@ def show_section(section):
             padx=25,
             pady=12,
             cursor="hand2",
-            command=submit_message
+
+command=submit_messageage
         ).pack(anchor="w", pady=10)
 
 
