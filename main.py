@@ -34,11 +34,18 @@ sections = {
         "Exploring Technology.\nLearning, Building & Growing.",
         "Computer Science Student | Aspiring Developer"
     ),
-    "About": (
-        "ABOUT ME",
-        "Curious About Technology.",
-        "I enjoy understanding technology, solving problems\nand developing practical solutions."
-    ),
+    
+"About": (
+    "ABOUT ME",
+    "I'm Cliff Owino.",
+    "I am a Computer Science student at Kibabii University, "
+    "passionate about technology, software development and innovation.\n\n"
+    "I enjoy exploring how technology works, solving real-world "
+    "problems and turning ideas into practical solutions.\n\n"
+    "My journey is driven by curiosity, continuous learning and "
+    "the desire to create meaningful digital experiences."
+),
+
     "Education": (
         "MY EDUCATION",
         "Learning and Growing.",
@@ -210,6 +217,85 @@ def show_section(section):
 
         for row in range(2):
             projects_grid.rowconfigure(row, weight=1)
+        
+    
+    elif section == "Education":
+        tk.Label(
+            card,
+            text="MY ACADEMIC JOURNEY",
+            font=("Segoe UI", 13, "bold"),
+            fg=CYAN,
+            bg=PANEL
+        ).pack(anchor="w", pady=(5, 15))
+
+        tk.Label(
+            card,
+            text="Education & Growth.",
+            font=("Segoe UI", 28, "bold"),
+            fg=WHITE,
+            bg=PANEL
+        ).pack(anchor="w", pady=(0, 25))
+
+        education = [
+            (
+                "01",
+                "Kibabii University",
+                "Bachelor of Science in Computer Science",
+                "Building knowledge in programming, computing and technology."
+            ),
+            (
+                "02",
+                "Agoro Sare High School",
+                "Secondary Education",
+                "Developed the academic foundation for my continued learning."
+            )
+        ]
+
+        for number, institution, qualification, description in education:
+            item = tk.Frame(
+                card,
+                bg="#173451",
+                padx=20,
+                pady=18,
+                highlightbackground="#24516D",
+                highlightthickness=1
+            )
+            item.pack(fill="x", pady=10)
+
+            tk.Label(
+                item,
+                text=number,
+                font=("Segoe UI", 16, "bold"),
+                fg=CYAN,
+                bg="#173451"
+            ).pack(anchor="w")
+
+            tk.Label(
+                item,
+                text=institution,
+                font=("Segoe UI", 17, "bold"),
+                fg=WHITE,
+                bg="#173451"
+            ).pack(anchor="w", pady=5)
+
+            tk.Label(
+                item,
+                text=qualification,
+                font=("Segoe UI", 12, "bold"),
+                fg=CYAN,
+                bg="#173451"
+            ).pack(anchor="w")
+
+            tk.Label(
+                item,
+                text=description,
+                font=("Segoe UI", 11),
+                fg=MUTED,
+                bg="#173451",
+                wraplength=700,
+                justify="left"
+            ).pack(anchor="w", pady=(8, 0))
+
 
     else:
         tk.Label(
