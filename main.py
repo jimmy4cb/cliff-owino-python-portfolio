@@ -95,6 +95,7 @@ def show_section(section):
 
         try:
             photo = tk.PhotoImage(file="images/cliff-owino-bw.png")
+            photo = photo.subsample(3, 3)
             image_label = tk.Label(left, image=photo, bg=PANEL)
             image_label.image = photo
             image_label.pack()
@@ -119,7 +120,7 @@ def show_section(section):
             fg=WHITE,
             bg=PANEL,
             justify="left",
-            wraplength=500
+            wraplength=400
         ).pack(anchor="w", pady=10)
 
         tk.Label(
@@ -129,7 +130,7 @@ def show_section(section):
             fg=MUTED,
             bg=PANEL,
             justify="left",
-            wraplength=500
+            wraplength=400
         ).pack(anchor="w", pady=10)
 
         tk.Button(
@@ -500,6 +501,23 @@ command=submit_messageage
             fg=CYAN,
             bg=PANEL
         ).pack(anchor="w", pady=(10, 15))
+
+        tk.Button(
+            card,
+            text="VISIT MY GITHUB",
+            font=("Segoe UI", 11, "bold"),
+            fg=NAVY,
+            bg=CYAN,
+            activebackground=WHITE,
+            relief="flat",
+            bd=0,
+            padx=22,
+            pady=12,
+            cursor="hand2",
+            command=lambda: webbrowser.open(
+                "https://github.com/jimmy4cb"
+            )
+        ).pack(anchor="w", pady=20)
 
         tk.Label(
             card,
