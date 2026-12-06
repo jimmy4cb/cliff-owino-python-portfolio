@@ -32,7 +32,12 @@ CARD_HOVER = "#205071"
 # HEADER
 # ==========================================
 
-header = tk.Frame(root, bg=NAVY, padx=30, pady=20)
+header = tk.Frame(
+    root,
+    bg=NAVY,
+    padx=30,
+    pady=20
+)
 header.pack(fill="x")
 
 logo = tk.Label(
@@ -50,7 +55,12 @@ logo.pack(side="left")
 # ==========================================
 
 content = tk.Frame(root, bg=NAVY)
-content.pack(expand=True, fill="both", padx=60, pady=25)
+content.pack(
+    expand=True,
+    fill="both",
+    padx=60,
+    pady=25
+)
 
 
 # ==========================================
@@ -79,7 +89,8 @@ sections = {
         "MY EDUCATION",
         "Learning and Growing.",
         "Bachelor of Science in Computer Science\n"
-        "Kibabii University\n\nAgoro Sare High School"
+        "Kibabii University\n\n"
+        "Agoro Sare High School"
     ),
 
     "Projects": (
@@ -131,6 +142,7 @@ def skill_leave(event, frame):
 
 def show_section(section):
 
+    # Clear the previous section
     for widget in content.winfo_children():
         widget.destroy()
 
@@ -157,9 +169,12 @@ def show_section(section):
         home_layout = tk.Frame(card, bg=PANEL)
         home_layout.pack(fill="both", expand=True)
 
+        # LEFT SIDE: PROFILE IMAGE
+
         left = tk.Frame(home_layout, bg=PANEL)
         left.pack(side="left", padx=(0, 35))
 
+        # Load image and create animated border
         try:
             photo = tk.PhotoImage(
                 file="images/cliff-owino-bw.png"
@@ -167,20 +182,77 @@ def show_section(section):
 
             photo = photo.subsample(3, 3)
 
-            image_label = tk.Label(
+            border_frame = tk.Frame(
                 left,
+                bg="#00FFFF",
+                padx=4,
+                pady=4
+            )
+            border_frame.pack()
+
+            image_label = tk.Label(
+                border_frame,
                 image=photo,
-                bg=PANEL
+                bg=PANEL,
+                bd=0
             )
 
             image_label.image = photo
             image_label.pack()
 
+            # Animated border colors
+            border_colors = [
+                "#00FFFF",
+                "#0088FF",
+                "#00FFFF",
+                "#0066CC"
+            ]
+
+            animation_index = [0]
+
+            def animate_border():
+
+                try:
+                    if not border_frame.winfo_exists():
+                        return
+
+                    border_frame.configure(
+                        bg=border_colors[animation_index[0]]
+                    )
+
+                    animation_index[0] = (
+                        animation_index[0] + 1
+                    ) % len(border_colors)
+
+                    root.after(400, animate_border)
+
+                except tk.TclError:
+                    return
+
+            animate_border()
+
         except Exception as error:
-            print("Could not load profile image:", error)
+            print(
+                "Could not load profile image:",
+                error
+            )
+
+            tk.Label(
+                left,
+                text="PROFILE IMAGE",
+                font=("Segoe UI", 14, "bold"),
+                fg=CYAN,
+                bg=PANEL
+            ).pack()
+
+        # RIGHT SIDE: INTRODUCTION
 
         right = tk.Frame(home_layout, bg=PANEL)
-        right.pack(side="left", fill="both", expand=True)
+        right.pack(
+            side="left",
+            fill="both",
+            expand=True
+        )
 
         tk.Label(
             right,
@@ -188,7 +260,10 @@ def show_section(section):
             font=("Segoe UI", 13, "bold"),
             fg=CYAN,
             bg=PANEL
-        ).pack(anchor="w", pady=(15, 10))
+        ).pack(
+            anchor="w",
+            pady=(15, 10)
+        )
 
         tk.Label(
             right,
@@ -198,7 +273,10 @@ def show_section(section):
             bg=PANEL,
             justify="left",
             wraplength=400
-        ).pack(anchor="w", pady=10)
+        ).pack(
+            anchor="w",
+            pady=10
+        )
 
         tk.Label(
             right,
@@ -208,7 +286,10 @@ def show_section(section):
             bg=PANEL,
             justify="left",
             wraplength=400
-        ).pack(anchor="w", pady=10)
+        ).pack(
+            anchor="w",
+            pady=10
+        )
 
         tk.Button(
             right,
@@ -223,7 +304,10 @@ def show_section(section):
             pady=12,
             cursor="hand2",
             command=lambda: show_section("Projects")
-        ).pack(anchor="w", pady=25)
+        ).pack(
+            anchor="w",
+            pady=25
+        )
 
 
     # ======================================
@@ -238,7 +322,10 @@ def show_section(section):
             font=("Segoe UI", 13, "bold"),
             fg=CYAN,
             bg=PANEL
-        ).pack(anchor="w", pady=(10, 15))
+        ).pack(
+            anchor="w",
+            pady=(10, 15)
+        )
 
         tk.Label(
             card,
@@ -248,7 +335,10 @@ def show_section(section):
             bg=PANEL,
             justify="left",
             wraplength=750
-        ).pack(anchor="w", pady=10)
+        ).pack(
+            anchor="w",
+            pady=10
+        )
 
         tk.Label(
             card,
@@ -258,7 +348,10 @@ def show_section(section):
             bg=PANEL,
             justify="left",
             wraplength=750
-        ).pack(anchor="w", pady=15)
+        ).pack(
+            anchor="w",
+            pady=15
+        )
 
         tk.Button(
             card,
@@ -275,7 +368,10 @@ def show_section(section):
             command=lambda: webbrowser.open(
                 "https://github.com/jimmy4cb"
             )
-        ).pack(anchor="w", pady=20)
+        ).pack(
+            anchor="w",
+            pady=20
+        )
 
 
     # ======================================
@@ -290,7 +386,10 @@ def show_section(section):
             font=("Segoe UI", 13, "bold"),
             fg=CYAN,
             bg=PANEL
-        ).pack(anchor="w", pady=(5, 15))
+        ).pack(
+            anchor="w",
+            pady=(5, 15)
+        )
 
         tk.Label(
             card,
@@ -298,19 +397,43 @@ def show_section(section):
             font=("Segoe UI", 28, "bold"),
             fg=WHITE,
             bg=PANEL
-        ).pack(anchor="w", pady=(0, 20))
+        ).pack(
+            anchor="w",
+            pady=(0, 20)
+        )
 
         skills = [
-            ("Python", "Learning programming and application development."),
-            ("Web Development", "Exploring how websites and web applications work."),
-            ("Databases", "Learning data storage and database management."),
-            ("Git & GitHub", "Exploring version control and collaboration."),
-            ("Computer Science", "Building foundations in computing and problem solving."),
-            ("AI & Data Annotation", "Exploring AI-related tasks and data annotation.")
+            (
+                "Python",
+                "Learning programming and application development."
+            ),
+            (
+                "Web Development",
+                "Exploring how websites and web applications work."
+            ),
+            (
+                "Databases",
+                "Learning data storage and database management."
+            ),
+            (
+                "Git & GitHub",
+                "Exploring version control and collaboration."
+            ),
+            (
+                "Computer Science",
+                "Building foundations in computing and problem solving."
+            ),
+            (
+                "AI & Data Annotation",
+                "Exploring AI-related tasks and data annotation."
+            )
         ]
 
         skills_grid = tk.Frame(card, bg=PANEL)
-        skills_grid.pack(fill="both", expand=True)
+        skills_grid.pack(
+            fill="both",
+            expand=True
+        )
 
         for index, (name, description) in enumerate(skills):
 
@@ -337,7 +460,10 @@ def show_section(section):
                 font=("Segoe UI", 13, "bold"),
                 fg=CYAN,
                 bg=CARD_BG
-            ).pack(anchor="w", pady=(0, 8))
+            ).pack(
+                anchor="w",
+                pady=(0, 8)
+            )
 
             tk.Label(
                 skill_card,
@@ -351,31 +477,41 @@ def show_section(section):
 
             skill_card.bind(
                 "<Enter>",
-                lambda event, frame=skill_card: skill_hover(event, frame)
+                lambda event, frame=skill_card:
+                skill_hover(event, frame)
             )
 
             skill_card.bind(
                 "<Leave>",
-                lambda event, frame=skill_card: skill_leave(event, frame)
+                lambda event, frame=skill_card:
+                skill_leave(event, frame)
             )
 
             for child in skill_card.winfo_children():
 
                 child.bind(
                     "<Enter>",
-                    lambda event, frame=skill_card: skill_hover(event, frame)
+                    lambda event, frame=skill_card:
+                    skill_hover(event, frame)
                 )
 
                 child.bind(
                     "<Leave>",
-                    lambda event, frame=skill_card: skill_leave(event, frame)
+                    lambda event, frame=skill_card:
+                    skill_leave(event, frame)
                 )
 
         for column in range(3):
-            skills_grid.columnconfigure(column, weight=1)
+            skills_grid.columnconfigure(
+                column,
+                weight=1
+            )
 
         for row in range(2):
-            skills_grid.rowconfigure(row, weight=1)
+            skills_grid.rowconfigure(
+                row,
+                weight=1
+            )
 
 
     # ======================================
@@ -390,7 +526,10 @@ def show_section(section):
             font=("Segoe UI", 13, "bold"),
             fg=CYAN,
             bg=PANEL
-        ).pack(anchor="w", pady=(5, 15))
+        ).pack(
+            anchor="w",
+            pady=(5, 15)
+        )
 
         tk.Label(
             card,
@@ -398,19 +537,43 @@ def show_section(section):
             font=("Segoe UI", 28, "bold"),
             fg=WHITE,
             bg=PANEL
-        ).pack(anchor="w", pady=(0, 20))
+        ).pack(
+            anchor="w",
+            pady=(0, 20)
+        )
 
         projects = [
-            ("MaeLowo Foods", "Food ecommerce platform supporting local food products."),
-            ("School Billing System", "A software project exploring school fee management."),
-            ("Lakeside Adventures", "A tourism and travel platform concept."),
-            ("Kisumu Traffic Escape Routes", "A GIS concept exploring alternative traffic routes."),
-            ("Kisumu Second-Hand Market", "A marketplace concept for second-hand products."),
-            ("Capture 1 Motion", "A photography brand and creative project.")
+            (
+                "MaeLowo Foods",
+                "Food ecommerce platform supporting local food products."
+            ),
+            (
+                "School Billing System",
+                "A software project exploring school fee management."
+            ),
+            (
+                "Lakeside Adventures",
+                "A tourism and travel platform concept."
+            ),
+            (
+                "Kisumu Traffic Escape Routes",
+                "A GIS concept exploring alternative traffic routes."
+            ),
+            (
+                "Kisumu Second-Hand Market",
+                "A marketplace concept for second-hand products."
+            ),
+            (
+                "Capture 1 Motion",
+                "A photography brand and creative project."
+            )
         ]
 
         projects_grid = tk.Frame(card, bg=PANEL)
-        projects_grid.pack(fill="both", expand=True)
+        projects_grid.pack(
+            fill="both",
+            expand=True
+        )
 
         for index, (name, description) in enumerate(projects):
 
@@ -438,7 +601,10 @@ def show_section(section):
                 fg=CYAN,
                 bg=CARD_BG,
                 wraplength=190
-            ).pack(anchor="w", pady=(0, 10))
+            ).pack(
+                anchor="w",
+                pady=(0, 10)
+            )
 
             tk.Label(
                 project_card,
@@ -451,10 +617,16 @@ def show_section(section):
             ).pack(anchor="w")
 
         for column in range(3):
-            projects_grid.columnconfigure(column, weight=1)
+            projects_grid.columnconfigure(
+                column,
+                weight=1
+            )
 
         for row in range(2):
-            projects_grid.rowconfigure(row, weight=1)
+            projects_grid.rowconfigure(
+                row,
+                weight=1
+            )
 
 
     # ======================================
@@ -469,7 +641,10 @@ def show_section(section):
             font=("Segoe UI", 13, "bold"),
             fg=CYAN,
             bg=PANEL
-        ).pack(anchor="w", pady=(5, 15))
+        ).pack(
+            anchor="w",
+            pady=(5, 15)
+        )
 
         tk.Label(
             card,
@@ -477,7 +652,10 @@ def show_section(section):
             font=("Segoe UI", 28, "bold"),
             fg=WHITE,
             bg=PANEL
-        ).pack(anchor="w", pady=(0, 25))
+        ).pack(
+            anchor="w",
+            pady=(0, 25)
+        )
 
         education = [
             (
@@ -505,7 +683,10 @@ def show_section(section):
                 highlightthickness=1
             )
 
-            item.pack(fill="x", pady=10)
+            item.pack(
+                fill="x",
+                pady=10
+            )
 
             tk.Label(
                 item,
@@ -521,7 +702,10 @@ def show_section(section):
                 font=("Segoe UI", 17, "bold"),
                 fg=WHITE,
                 bg=CARD_BG
-            ).pack(anchor="w", pady=5)
+            ).pack(
+                anchor="w",
+                pady=5
+            )
 
             tk.Label(
                 item,
@@ -539,7 +723,10 @@ def show_section(section):
                 bg=CARD_BG,
                 wraplength=700,
                 justify="left"
-            ).pack(anchor="w", pady=(8, 0))
+            ).pack(
+                anchor="w",
+                pady=(8, 0)
+            )
 
 
     # ======================================
@@ -554,7 +741,10 @@ def show_section(section):
             font=("Segoe UI", 13, "bold"),
             fg=CYAN,
             bg=PANEL
-        ).pack(anchor="w", pady=(5, 10))
+        ).pack(
+            anchor="w",
+            pady=(5, 10)
+        )
 
         tk.Label(
             card,
@@ -562,7 +752,10 @@ def show_section(section):
             font=("Segoe UI", 27, "bold"),
             fg=WHITE,
             bg=PANEL
-        ).pack(anchor="w", pady=(0, 20))
+        ).pack(
+            anchor="w",
+            pady=(0, 20)
+        )
 
         form = tk.Frame(card, bg=PANEL)
         form.pack(fill="x")
@@ -584,7 +777,11 @@ def show_section(section):
             relief="flat"
         )
 
-        name_entry.pack(fill="x", ipady=9, pady=(5, 12))
+        name_entry.pack(
+            fill="x",
+            ipady=9,
+            pady=(5, 12)
+        )
 
         tk.Label(
             form,
@@ -603,7 +800,11 @@ def show_section(section):
             relief="flat"
         )
 
-        email_entry.pack(fill="x", ipady=9, pady=(5, 12))
+        email_entry.pack(
+            fill="x",
+            ipady=9,
+            pady=(5, 12)
+        )
 
         tk.Label(
             form,
@@ -623,14 +824,20 @@ def show_section(section):
             relief="flat"
         )
 
-        message_entry.pack(fill="x", pady=(5, 15))
+        message_entry.pack(
+            fill="x",
+            pady=(5, 15)
+        )
 
-
+        # Save contact messages locally
         def submit_message():
 
             name = name_entry.get().strip()
             email = email_entry.get().strip()
-            message = message_entry.get("1.0", "end").strip()
+            message = message_entry.get(
+                "1.0",
+                "end"
+            ).strip()
 
             if not name or not email or not message:
 
@@ -672,7 +879,10 @@ def show_section(section):
 
                 name_entry.delete(0, tk.END)
                 email_entry.delete(0, tk.END)
-                message_entry.delete("1.0", tk.END)
+                message_entry.delete(
+                    "1.0",
+                    tk.END
+                )
 
             except OSError as error:
 
@@ -680,7 +890,6 @@ def show_section(section):
                     "Error",
                     f"Could not save your message: {error}"
                 )
-
 
         tk.Button(
             form,
@@ -695,7 +904,10 @@ def show_section(section):
             pady=12,
             cursor="hand2",
             command=submit_message
-        ).pack(anchor="w", pady=10)
+        ).pack(
+            anchor="w",
+            pady=10
+        )
 
 
 # ==========================================
@@ -719,15 +931,25 @@ for section in sections:
         bd=0,
         cursor="hand2",
         command=lambda name=section: show_section(name)
-    ).pack(side="left", padx=8)
+    ).pack(
+        side="left",
+        padx=8
+    )
 
 
 # ==========================================
 # FOOTER
 # ==========================================
 
-footer = tk.Frame(root, bg=NAVY, pady=12)
-footer.pack(fill="x", side="bottom")
+footer = tk.Frame(
+    root,
+    bg=NAVY,
+    pady=12
+)
+footer.pack(
+    fill="x",
+    side="bottom"
+)
 
 footer_label = tk.Label(
     footer,
@@ -736,7 +958,6 @@ footer_label = tk.Label(
     fg=MUTED,
     bg=NAVY
 )
-
 footer_label.pack()
 
 
