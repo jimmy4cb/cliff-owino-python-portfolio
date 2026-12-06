@@ -203,15 +203,29 @@ def show_section(section):
                 bg="#173451"
             ).pack(anchor="w", pady=(0, 8))
 
-            tk.Label(
-                skill_card,
-                text=description,
-                font=("Segoe UI", 10),
-                fg=WHITE,
-                bg="#173451",
-                wraplength=190,
-                justify="left"
-            ).pack(anchor="w")
+     description_label = tk.Label(
+         skill_card,
+        text=description,
+        font=("Segoe UI", 10),
+        fg=WHITE,
+        bg="#173451",
+        wraplength=190,
+        justify="left"
+    )
+    description_label.pack(anchor="w")
+
+    def on_enter(event, frame=skill_card):
+    frame.configure(bg="#205071")
+
+    def on_leave(event, frame=skill_card):
+    frame.configure(bg="#173451")
+
+    skill_card.bind("<Enter>", on_enter)
+    skill_card.bind("<Leave>", on_leave)
+
+    for child in skill_card.winfo_children():
+    child.bind("<Enter>", on_enter)
+    child.bind("<Leave>", on_leave)
 
         for column in range(3):
             skills_grid.columnconfigure(column, weight=1)
