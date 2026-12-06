@@ -1,7 +1,12 @@
 
-import webbrowser
 import tkinter as tk
 from tkinter import messagebox
+import webbrowser
+
+
+# ==========================================
+# WINDOW SETTINGS
+# ==========================================
 
 root = tk.Tk()
 root.title("Cliff Owino | Portfolio")
@@ -9,26 +14,48 @@ root.geometry("1100x700")
 root.minsize(800, 550)
 root.configure(bg="#071426")
 
+
+# ==========================================
+# COLORS
+# ==========================================
+
 NAVY = "#071426"
 PANEL = "#10243D"
 CYAN = "#00D9FF"
 WHITE = "#FFFFFF"
 MUTED = "#A9B8C9"
+CARD_BG = "#173451"
+CARD_HOVER = "#205071"
 
+
+# ==========================================
+# HEADER
+# ==========================================
 
 header = tk.Frame(root, bg=NAVY, padx=30, pady=20)
 header.pack(fill="x")
 
 logo = tk.Label(
-    header, text="CLIFF OWINO",
+    header,
+    text="CLIFF OWINO",
     font=("Segoe UI", 20, "bold"),
-    fg=CYAN, bg=NAVY
+    fg=CYAN,
+    bg=NAVY
 )
 logo.pack(side="left")
 
 
+# ==========================================
+# MAIN CONTENT
+# ==========================================
+
 content = tk.Frame(root, bg=NAVY)
-content.pack(expand=True, fill="both", padx=60, pady=40)
+content.pack(expand=True, fill="both", padx=60, pady=25)
+
+
+# ==========================================
+# PORTFOLIO INFORMATION
+# ==========================================
 
 sections = {
     "Home": (
@@ -36,41 +63,74 @@ sections = {
         "Exploring Technology.\nLearning, Building & Growing.",
         "Computer Science Student | Aspiring Developer"
     ),
-    
-"About": (
-    "ABOUT ME",
-    "I'm Cliff Owino.",
-    "I am a Computer Science student at Kibabii University, "
-    "passionate about technology, software development and innovation.\n\n"
-    "I enjoy exploring how technology works, solving real-world "
-    "problems and turning ideas into practical solutions.\n\n"
-    "My journey is driven by curiosity, continuous learning and "
-    "the desire to create meaningful digital experiences."
-),
+
+    "About": (
+        "ABOUT ME",
+        "I'm Cliff Owino.",
+        "I am a Computer Science student at Kibabii University, "
+        "passionate about technology, software development and innovation.\n\n"
+        "I enjoy exploring how technology works, solving real-world "
+        "problems and turning ideas into practical solutions.\n\n"
+        "My journey is driven by curiosity, continuous learning and "
+        "the desire to create meaningful digital experiences."
+    ),
 
     "Education": (
         "MY EDUCATION",
         "Learning and Growing.",
-        "Bachelor of Science in Computer Science\nKibabii University\n\nAgoro Sare High School"
+        "Bachelor of Science in Computer Science\n"
+        "Kibabii University\n\nAgoro Sare High School"
     ),
+
     "Projects": (
         "MY PROJECTS",
         "Ideas Into Solutions.",
-        "MaeLowo Foods\nSchool Billing System\nLakeside Adventures\n\nMore projects coming soon."
+        "MaeLowo Foods\nSchool Billing System\n"
+        "Lakeside Adventures\n\nMore projects coming soon."
     ),
+
     "Skills": (
         "MY SKILLS",
         "Technologies I'm Exploring.",
-        "Python Programming\nWeb Development\nDatabase Management\nGit and GitHub\nComputer Science Fundamentals\nData Annotation and AI"
+        "Python Programming\nWeb Development\n"
+        "Database Management\nGit and GitHub\n"
+        "Computer Science Fundamentals\nData Annotation and AI"
     ),
+
     "Contact": (
         "GET IN TOUCH",
         "Let's Connect.",
-        "Email: owinocliff328@gmail.com\nPhone: 0116518229\nGitHub: github.com/jimmy4cb"
+        "Email: owinocliff328@gmail.com\n"
+        "Phone: 0116518229\n"
+        "GitHub: github.com/jimmy4cb"
     )
 }
 
+
+# ==========================================
+# SKILLS HOVER EFFECTS
+# ==========================================
+
+def skill_hover(event, frame):
+    frame.configure(bg=CARD_HOVER)
+
+    for child in frame.winfo_children():
+        child.configure(bg=CARD_HOVER)
+
+
+def skill_leave(event, frame):
+    frame.configure(bg=CARD_BG)
+
+    for child in frame.winfo_children():
+        child.configure(bg=CARD_BG)
+
+
+# ==========================================
+# SHOW PORTFOLIO SECTIONS
+# ==========================================
+
 def show_section(section):
+
     for widget in content.winfo_children():
         widget.destroy()
 
@@ -80,13 +140,20 @@ def show_section(section):
         content,
         bg=PANEL,
         padx=40,
-        pady=35,
+        pady=30,
         highlightbackground="#16445F",
         highlightthickness=1
     )
+
     card.pack(fill="both", expand=True)
 
+
+    # ======================================
+    # HOME SECTION
+    # ======================================
+
     if section == "Home":
+
         home_layout = tk.Frame(card, bg=PANEL)
         home_layout.pack(fill="both", expand=True)
 
@@ -94,11 +161,21 @@ def show_section(section):
         left.pack(side="left", padx=(0, 35))
 
         try:
-            photo = tk.PhotoImage(file="images/cliff-owino-bw.png")
+            photo = tk.PhotoImage(
+                file="images/cliff-owino-bw.png"
+            )
+
             photo = photo.subsample(3, 3)
-            image_label = tk.Label(left, image=photo, bg=PANEL)
+
+            image_label = tk.Label(
+                left,
+                image=photo,
+                bg=PANEL
+            )
+
             image_label.image = photo
             image_label.pack()
+
         except Exception as error:
             print("Could not load profile image:", error)
 
@@ -147,8 +224,66 @@ def show_section(section):
             cursor="hand2",
             command=lambda: show_section("Projects")
         ).pack(anchor="w", pady=25)
-    
+
+
+    # ======================================
+    # ABOUT SECTION
+    # ======================================
+
+    elif section == "About":
+
+        tk.Label(
+            card,
+            text=small_title,
+            font=("Segoe UI", 13, "bold"),
+            fg=CYAN,
+            bg=PANEL
+        ).pack(anchor="w", pady=(10, 15))
+
+        tk.Label(
+            card,
+            text=heading_text,
+            font=("Segoe UI", 30, "bold"),
+            fg=WHITE,
+            bg=PANEL,
+            justify="left",
+            wraplength=750
+        ).pack(anchor="w", pady=10)
+
+        tk.Label(
+            card,
+            text=description_text,
+            font=("Segoe UI", 14),
+            fg=MUTED,
+            bg=PANEL,
+            justify="left",
+            wraplength=750
+        ).pack(anchor="w", pady=15)
+
+        tk.Button(
+            card,
+            text="VISIT MY GITHUB",
+            font=("Segoe UI", 11, "bold"),
+            fg=NAVY,
+            bg=CYAN,
+            activebackground=WHITE,
+            relief="flat",
+            bd=0,
+            padx=22,
+            pady=12,
+            cursor="hand2",
+            command=lambda: webbrowser.open(
+                "https://github.com/jimmy4cb"
+            )
+        ).pack(anchor="w", pady=20)
+
+
+    # ======================================
+    # SKILLS SECTION
+    # ======================================
+
     elif section == "Skills":
+
         tk.Label(
             card,
             text="MY TECHNICAL TOOLKIT",
@@ -178,9 +313,10 @@ def show_section(section):
         skills_grid.pack(fill="both", expand=True)
 
         for index, (name, description) in enumerate(skills):
+
             skill_card = tk.Frame(
                 skills_grid,
-                bg="#173451",
+                bg=CARD_BG,
                 padx=18,
                 pady=15,
                 highlightbackground="#24516D",
@@ -200,32 +336,40 @@ def show_section(section):
                 text=name,
                 font=("Segoe UI", 13, "bold"),
                 fg=CYAN,
-                bg="#173451"
+                bg=CARD_BG
             ).pack(anchor="w", pady=(0, 8))
 
-     description_label = tk.Label(
-         skill_card,
-        text=description,
-        font=("Segoe UI", 10),
-        fg=WHITE,
-        bg="#173451",
-        wraplength=190,
-        justify="left"
-    )
-    description_label.pack(anchor="w")
+            tk.Label(
+                skill_card,
+                text=description,
+                font=("Segoe UI", 10),
+                fg=WHITE,
+                bg=CARD_BG,
+                wraplength=190,
+                justify="left"
+            ).pack(anchor="w")
 
-    def on_enter(event, frame=skill_card):
-    frame.configure(bg="#205071")
+            skill_card.bind(
+                "<Enter>",
+                lambda event, frame=skill_card: skill_hover(event, frame)
+            )
 
-    def on_leave(event, frame=skill_card):
-    frame.configure(bg="#173451")
+            skill_card.bind(
+                "<Leave>",
+                lambda event, frame=skill_card: skill_leave(event, frame)
+            )
 
-    skill_card.bind("<Enter>", on_enter)
-    skill_card.bind("<Leave>", on_leave)
+            for child in skill_card.winfo_children():
 
-    for child in skill_card.winfo_children():
-    child.bind("<Enter>", on_enter)
-    child.bind("<Leave>", on_leave)
+                child.bind(
+                    "<Enter>",
+                    lambda event, frame=skill_card: skill_hover(event, frame)
+                )
+
+                child.bind(
+                    "<Leave>",
+                    lambda event, frame=skill_card: skill_leave(event, frame)
+                )
 
         for column in range(3):
             skills_grid.columnconfigure(column, weight=1)
@@ -233,8 +377,13 @@ def show_section(section):
         for row in range(2):
             skills_grid.rowconfigure(row, weight=1)
 
-    
+
+    # ======================================
+    # PROJECTS SECTION
+    # ======================================
+
     elif section == "Projects":
+
         tk.Label(
             card,
             text="SELECTED PROJECTS & CONCEPTS",
@@ -264,9 +413,10 @@ def show_section(section):
         projects_grid.pack(fill="both", expand=True)
 
         for index, (name, description) in enumerate(projects):
+
             project_card = tk.Frame(
                 projects_grid,
-                bg="#173451",
+                bg=CARD_BG,
                 padx=18,
                 pady=15,
                 highlightbackground="#24516D",
@@ -286,7 +436,7 @@ def show_section(section):
                 text=name,
                 font=("Segoe UI", 12, "bold"),
                 fg=CYAN,
-                bg="#173451",
+                bg=CARD_BG,
                 wraplength=190
             ).pack(anchor="w", pady=(0, 10))
 
@@ -295,7 +445,7 @@ def show_section(section):
                 text=description,
                 font=("Segoe UI", 10),
                 fg=WHITE,
-                bg="#173451",
+                bg=CARD_BG,
                 wraplength=190,
                 justify="left"
             ).pack(anchor="w")
@@ -305,9 +455,14 @@ def show_section(section):
 
         for row in range(2):
             projects_grid.rowconfigure(row, weight=1)
-        
-    
+
+
+    # ======================================
+    # EDUCATION SECTION
+    # ======================================
+
     elif section == "Education":
+
         tk.Label(
             card,
             text="MY ACADEMIC JOURNEY",
@@ -340,14 +495,16 @@ def show_section(section):
         ]
 
         for number, institution, qualification, description in education:
+
             item = tk.Frame(
                 card,
-                bg="#173451",
+                bg=CARD_BG,
                 padx=20,
                 pady=18,
                 highlightbackground="#24516D",
                 highlightthickness=1
             )
+
             item.pack(fill="x", pady=10)
 
             tk.Label(
@@ -355,7 +512,7 @@ def show_section(section):
                 text=number,
                 font=("Segoe UI", 16, "bold"),
                 fg=CYAN,
-                bg="#173451"
+                bg=CARD_BG
             ).pack(anchor="w")
 
             tk.Label(
@@ -363,7 +520,7 @@ def show_section(section):
                 text=institution,
                 font=("Segoe UI", 17, "bold"),
                 fg=WHITE,
-                bg="#173451"
+                bg=CARD_BG
             ).pack(anchor="w", pady=5)
 
             tk.Label(
@@ -371,7 +528,7 @@ def show_section(section):
                 text=qualification,
                 font=("Segoe UI", 12, "bold"),
                 fg=CYAN,
-                bg="#173451"
+                bg=CARD_BG
             ).pack(anchor="w")
 
             tk.Label(
@@ -379,12 +536,18 @@ def show_section(section):
                 text=description,
                 font=("Segoe UI", 11),
                 fg=MUTED,
-                bg="#173451",
+                bg=CARD_BG,
                 wraplength=700,
                 justify="left"
             ).pack(anchor="w", pady=(8, 0))
 
+
+    # ======================================
+    # CONTACT SECTION
+    # ======================================
+
     elif section == "Contact":
+
         tk.Label(
             card,
             text="LET'S CONNECT",
@@ -405,69 +568,96 @@ def show_section(section):
         form.pack(fill="x")
 
         tk.Label(
-            form, text="Your Name",
-            fg=WHITE, bg=PANEL,
+            form,
+            text="Your Name",
+            fg=WHITE,
+            bg=PANEL,
             font=("Segoe UI", 11, "bold")
         ).pack(anchor="w")
 
         name_entry = tk.Entry(
-            form, font=("Segoe UI", 12),
-            bg="#173451", fg=WHITE,
+            form,
+            font=("Segoe UI", 12),
+            bg=CARD_BG,
+            fg=WHITE,
             insertbackground=WHITE,
             relief="flat"
         )
+
         name_entry.pack(fill="x", ipady=9, pady=(5, 12))
 
         tk.Label(
-            form, text="Your Email",
-            fg=WHITE, bg=PANEL,
+            form,
+            text="Your Email",
+            fg=WHITE,
+            bg=PANEL,
             font=("Segoe UI", 11, "bold")
         ).pack(anchor="w")
 
         email_entry = tk.Entry(
-            form, font=("Segoe UI", 12),
-            bg="#173451", fg=WHITE,
+            form,
+            font=("Segoe UI", 12),
+            bg=CARD_BG,
+            fg=WHITE,
             insertbackground=WHITE,
             relief="flat"
         )
+
         email_entry.pack(fill="x", ipady=9, pady=(5, 12))
 
         tk.Label(
-            form, text="Your Message",
-            fg=WHITE, bg=PANEL,
+            form,
+            text="Your Message",
+            fg=WHITE,
+            bg=PANEL,
             font=("Segoe UI", 11, "bold")
         ).pack(anchor="w")
 
         message_entry = tk.Text(
-            form, height=5,
+            form,
+            height=5,
             font=("Segoe UI", 12),
-            bg="#173451", fg=WHITE,
+            bg=CARD_BG,
+            fg=WHITE,
             insertbackground=WHITE,
             relief="flat"
         )
+
         message_entry.pack(fill="x", pady=(5, 15))
 
+
         def submit_message():
+
             name = name_entry.get().strip()
             email = email_entry.get().strip()
             message = message_entry.get("1.0", "end").strip()
 
             if not name or not email or not message:
+
                 messagebox.showwarning(
                     "Missing information",
                     "Please complete all fields."
                 )
+
                 return
 
             if "@" not in email or "." not in email:
+
                 messagebox.showwarning(
                     "Invalid email",
                     "Please enter a valid email address."
                 )
+
                 return
 
             try:
-                with open("contact_messages.txt", "a", encoding="utf-8") as file:
+
+                with open(
+                    "contact_messages.txt",
+                    "a",
+                    encoding="utf-8"
+                ) as file:
+
                     file.write(
                         f"Name: {name}\n"
                         f"Email: {email}\n"
@@ -485,10 +675,12 @@ def show_section(section):
                 message_entry.delete("1.0", tk.END)
 
             except OSError as error:
+
                 messagebox.showerror(
                     "Error",
                     f"Could not save your message: {error}"
                 )
+
 
         tk.Button(
             form,
@@ -502,61 +694,19 @@ def show_section(section):
             padx=25,
             pady=12,
             cursor="hand2",
-
-command=submit_messageage
+            command=submit_message
         ).pack(anchor="w", pady=10)
 
 
-    else:
-        tk.Label(
-            card,
-            text=small_title,
-            font=("Segoe UI", 13, "bold"),
-            fg=CYAN,
-            bg=PANEL
-        ).pack(anchor="w", pady=(10, 15))
-
-        tk.Button(
-            card,
-            text="VISIT MY GITHUB",
-            font=("Segoe UI", 11, "bold"),
-            fg=NAVY,
-            bg=CYAN,
-            activebackground=WHITE,
-            relief="flat",
-            bd=0,
-            padx=22,
-            pady=12,
-            cursor="hand2",
-            command=lambda: webbrowser.open(
-                "https://github.com/jimmy4cb"
-            )
-        ).pack(anchor="w", pady=20)
-
-        tk.Label(
-            card,
-            text=heading_text,
-            font=("Segoe UI", 30, "bold"),
-            fg=WHITE,
-            bg=PANEL,
-            justify="left",
-            wraplength=750
-        ).pack(anchor="w", pady=10)
-
-        tk.Label(
-            card,
-            text=description_text,
-            font=("Segoe UI", 14),
-            fg=MUTED,
-            bg=PANEL,
-            justify="left",
-            wraplength=750
-        ).pack(anchor="w", pady=15)
+# ==========================================
+# NAVIGATION
+# ==========================================
 
 navigation = tk.Frame(header, bg=NAVY)
 navigation.pack(side="right")
 
 for section in sections:
+
     tk.Button(
         navigation,
         text=section,
@@ -570,6 +720,29 @@ for section in sections:
         cursor="hand2",
         command=lambda name=section: show_section(name)
     ).pack(side="left", padx=8)
+
+
+# ==========================================
+# FOOTER
+# ==========================================
+
+footer = tk.Frame(root, bg=NAVY, pady=12)
+footer.pack(fill="x", side="bottom")
+
+footer_label = tk.Label(
+    footer,
+    text="© 2026 Cliff Owino | Kisumu, Kenya | Built with Python",
+    font=("Segoe UI", 9),
+    fg=MUTED,
+    bg=NAVY
+)
+
+footer_label.pack()
+
+
+# ==========================================
+# START APPLICATION
+# ==========================================
 
 show_section("Home")
 
