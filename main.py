@@ -3,21 +3,11 @@ import tkinter as tk
 from tkinter import messagebox
 import webbrowser
 
-
-# ==========================================
-# WINDOW SETTINGS
-# ==========================================
-
 root = tk.Tk()
 root.title("Cliff Owino | Portfolio")
 root.geometry("1100x700")
 root.minsize(800, 550)
 root.configure(bg="#071426")
-
-
-# ==========================================
-# COLORS
-# ==========================================
 
 NAVY = "#071426"
 PANEL = "#10243D"
@@ -26,11 +16,6 @@ WHITE = "#FFFFFF"
 MUTED = "#A9B8C9"
 CARD_BG = "#173451"
 CARD_HOVER = "#205071"
-
-
-# ==========================================
-# HEADER
-# ==========================================
 
 header = tk.Frame(
     root,
@@ -49,11 +34,6 @@ logo = tk.Label(
 )
 logo.pack(side="left")
 
-
-# ==========================================
-# MAIN CONTENT
-# ==========================================
-
 content = tk.Frame(root, bg=NAVY)
 content.pack(
     expand=True,
@@ -62,10 +42,6 @@ content.pack(
     pady=25
 )
 
-
-# ==========================================
-# PORTFOLIO INFORMATION
-# ==========================================
 
 sections = {
     "Home": (
@@ -117,11 +93,6 @@ sections = {
     )
 }
 
-
-# ==========================================
-# SKILLS HOVER EFFECTS
-# ==========================================
-
 def skill_hover(event, frame):
     frame.configure(bg=CARD_HOVER)
 
@@ -135,14 +106,8 @@ def skill_leave(event, frame):
     for child in frame.winfo_children():
         child.configure(bg=CARD_BG)
 
-
-# ==========================================
-# SHOW PORTFOLIO SECTIONS
-# ==========================================
-
 def show_section(section):
 
-    # Clear the previous section
     for widget in content.winfo_children():
         widget.destroy()
 
@@ -159,22 +124,14 @@ def show_section(section):
 
     card.pack(fill="both", expand=True)
 
-
-    # ======================================
-    # HOME SECTION
-    # ======================================
-
     if section == "Home":
 
         home_layout = tk.Frame(card, bg=PANEL)
         home_layout.pack(fill="both", expand=True)
 
-        # LEFT SIDE: PROFILE IMAGE
-
         left = tk.Frame(home_layout, bg=PANEL)
         left.pack(side="left", padx=(0, 35))
 
-        # Load image and create animated border
         try:
             photo = tk.PhotoImage(
                 file="images/cliff-owino-bw.png"
@@ -200,7 +157,6 @@ def show_section(section):
             image_label.image = photo
             image_label.pack()
 
-            # Animated border colors
             border_colors = [
                 "#00FFFF",
                 "#0088FF",
@@ -244,8 +200,6 @@ def show_section(section):
                 fg=CYAN,
                 bg=PANEL
             ).pack()
-
-        # RIGHT SIDE: INTRODUCTION
 
         right = tk.Frame(home_layout, bg=PANEL)
         right.pack(
@@ -309,11 +263,6 @@ def show_section(section):
             pady=25
         )
 
-
-    # ======================================
-    # ABOUT SECTION
-    # ======================================
-
     elif section == "About":
 
         tk.Label(
@@ -372,11 +321,6 @@ def show_section(section):
             anchor="w",
             pady=20
         )
-
-
-    # ======================================
-    # SKILLS SECTION
-    # ======================================
 
     elif section == "Skills":
 
@@ -513,11 +457,6 @@ def show_section(section):
                 weight=1
             )
 
-
-    # ======================================
-    # PROJECTS SECTION
-    # ======================================
-
     elif section == "Projects":
 
         tk.Label(
@@ -628,11 +567,6 @@ def show_section(section):
                 weight=1
             )
 
-
-    # ======================================
-    # EDUCATION SECTION
-    # ======================================
-
     elif section == "Education":
 
         tk.Label(
@@ -727,11 +661,6 @@ def show_section(section):
                 anchor="w",
                 pady=(8, 0)
             )
-
-
-    # ======================================
-    # CONTACT SECTION
-    # ======================================
 
     elif section == "Contact":
 
@@ -829,7 +758,6 @@ def show_section(section):
             pady=(5, 15)
         )
 
-        # Save contact messages locally
         def submit_message():
 
             name = name_entry.get().strip()
@@ -909,11 +837,6 @@ def show_section(section):
             pady=10
         )
 
-
-# ==========================================
-# NAVIGATION
-# ==========================================
-
 navigation = tk.Frame(header, bg=NAVY)
 navigation.pack(side="right")
 
@@ -936,11 +859,6 @@ for section in sections:
         padx=8
     )
 
-
-# ==========================================
-# FOOTER
-# ==========================================
-
 footer = tk.Frame(
     root,
     bg=NAVY,
@@ -959,11 +877,6 @@ footer_label = tk.Label(
     bg=NAVY
 )
 footer_label.pack()
-
-
-# ==========================================
-# START APPLICATION
-# ==========================================
 
 show_section("Home")
 
